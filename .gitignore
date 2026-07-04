@@ -1,0 +1,45 @@
+# ---- Java / Maven ----
+target/
+*.class
+build/
+
+# ---- Node / Frontend ----
+node_modules/
+dist/
+.vite/
+*.local
+
+# ---- Environment / secrets (keep .env.example) ----
+.env
+.env.*
+!.env.example
+*.env.local
+
+# ---- Local data (H2 database, uploaded files) ----
+data/
+postgres_data/
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- Capacitor / Android (keep the native project, drop build output & machine files) ----
+apps/web-app/android/app/build/
+apps/web-app/android/build/
+apps/web-app/android/.gradle/
+apps/web-app/android/local.properties
+apps/web-app/android/app/src/main/assets/public/
+apps/web-app/android/captures/
+*.apk
+*.aab
+.cxx/
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db

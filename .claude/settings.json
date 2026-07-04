@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"c:\\\\Users\\\\Sahil Gupta\\\\ClaudeProjects\\\\MoneyMind\" && mkdir -p budget-platform/apps/web-app budget-platform/apps/api-server budget-platform/backend/modules/auth/src/main/java/com/moneymind/auth budget-platform/backend/modules/users/src/main/java/com/moneymind/users budget-platform/backend/modules/wallets/src/main/java/com/moneymind/wallets budget-platform/backend/modules/categories/src/main/java/com/moneymind/categories budget-platform/backend/modules/transactions/src/main/java/com/moneymind/transactions budget-platform/backend/modules/budgets/src/main/java/com/moneymind/budgets budget-platform/backend/modules/goals/src/main/java/com/moneymind/goals budget-platform/backend/modules/analytics/src/main/java/com/moneymind/analytics budget-platform/backend/modules/notifications/src/main/java/com/moneymind/notifications budget-platform/backend/modules/reports/src/main/java/com/moneymind/reports budget-platform/backend/modules/documents/src/main/java/com/moneymind/documents budget-platform/backend/modules/ai/src/main/java/com/moneymind/ai budget-platform/backend/shared/database budget-platform/backend/shared/security budget-platform/backend/shared/events budget-platform/backend/shared/common budget-platform/backend/shared/exceptions budget-platform/backend/infrastructure/docker budget-platform/backend/infrastructure/configs)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Sahil Gupta\\ClaudeProjects\\MoneyMind\\budget-platform\\apps"
+    ]
+  }
+}

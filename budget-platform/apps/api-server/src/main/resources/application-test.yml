@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+app:
+  jwt:
+    # Test-only signing key so the context boots without an external JWT_SECRET.
+    secret: ${JWT_SECRET:bXlTdXBlclNlY3JldEtleUZvck1vbmV5TWluZEFwcDIwMjQ=}
+
+logging:
+  level:
+    com.moneymind: DEBUG

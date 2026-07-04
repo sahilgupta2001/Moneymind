@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-primary-900 antialiased;
+    background-color: #e8edf7;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(30, 58, 95, 0.18) 0px, transparent 52%),
+      radial-gradient(at 100% 0%, rgba(200, 160, 74, 0.14) 0px, transparent 48%),
+      radial-gradient(at 50% 100%, rgba(30, 58, 95, 0.14) 0px, transparent 58%),
+      radial-gradient(at 80% 40%, rgba(80, 110, 170, 0.08) 0px, transparent 45%);
+    background-attachment: fixed;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Premium scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(15, 31, 58, 0.14);
+    border-radius: 999px;
+    transition: background 0.2s;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 31, 58, 0.28);
+  }
+
+  * {
+    @apply transition-colors duration-150;
+  }
+  /* Avoid transition on transforms/opacity from the * rule */
+  button, a, [role="button"] {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity, filter;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@layer components {
+  /* Frosted glass surfaces */
+  .glass {
+    @apply border border-white/60 bg-white/70 shadow-glass backdrop-blur-xl;
+  }
+  .glass-strong {
+    @apply border border-white/70 bg-white/80 shadow-glass backdrop-blur-xl;
+  }
+  .glass-hover {
+    @apply transition-all duration-300 hover:bg-white/90 hover:shadow-glass-lg hover:-translate-y-0.5;
+  }
+
+  /* Gradient text for highlights */
+  .gradient-text {
+    background: linear-gradient(135deg, #1e3a5f 0%, #c8a04a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Shimmer loading skeleton */
+  .skeleton {
+    @apply relative overflow-hidden rounded-xl bg-primary-100/80;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.6) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
+  }
+
+  /* Subtle inner highlight for glass elements */
+  .inner-highlight {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  /* Active nav indicator pill */
+  .nav-active-pill {
+    @apply relative;
+  }
+  .nav-active-pill::before {
+    content: '';
+    @apply absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-gold-400;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #report-printable,
+  #report-printable * {
+    visibility: visible;
+  }
+  #report-printable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+# Cancel superseded runs on the same ref to save CI minutes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend — build & test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api-server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      # Uses the Maven preinstalled on the runner (the project's .mvn wrapper dir is gitignored).
+      - name: Build & test
+        run: mvn -B --no-transfer-progress verify
+
+  frontend:
+    name: Frontend — typecheck, test & build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: apps/web-app/package-lock.json
+      - run: npm ci
+      # `npm run build` runs `tsc && vite build`, so this also typechecks.
+      - name: Build (includes typecheck)
+        run: npm run build
+      - name: Test
+        run: npm test -- --run
+
+  dependency-audit:
+    name: Dependency vulnerability scan
+    runs-on: ubuntu-latest
+    # Report-only: surfaces advisories without blocking merges. Tighten once the backlog is clean.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: apps/web-app/package-lock.json
+      - name: npm audit (frontend)
+        working-directory: apps/web-app
+        run: npm audit --audit-level=high
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: OWASP Dependency-Check (backend)
+        working-directory: apps/api-server
+        run: mvn -B --no-transfer-progress org.owasp:dependency-check-maven:check -Dformats=HTML "-DfailBuildOnCVSS=8"
+      - name: Upload dependency-check report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-check-report
+          path: apps/api-server/target/dependency-check-report.html
+          if-no-files-found: ignore
