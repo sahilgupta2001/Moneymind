@@ -68,7 +68,8 @@ class TransactionServiceTest {
     private TransactionRequest req(TransactionType type, Long walletId, Long toWalletId,
                                    Long categoryId, String amount) {
         return new TransactionRequest(type, walletId, toWalletId, categoryId,
-                new BigDecimal(amount), "test", LocalDate.now());
+                new BigDecimal(amount), "test", LocalDate.now(),
+                null, null, null, null, null);
     }
 
     @Test
