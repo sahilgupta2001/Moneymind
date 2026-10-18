@@ -32,6 +32,7 @@ services:
       DB_NAME: moneymind
       DB_USER: moneymind
       DB_PASSWORD: moneymind
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in budget-platform/.env}
       SERVER_PORT: 8080
     ports:
       - "8080:8080"

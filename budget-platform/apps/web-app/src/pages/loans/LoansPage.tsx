@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { Modal } from '@/components/ui/Modal'
 import { loanService, Loan, LoanPayload } from '@/services/api/loan.service'
 
 function todayIso(): string {
@@ -289,7 +290,7 @@ export function LoansPage() {
       )}
 
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary-900/40 backdrop-blur-sm p-4">
+        <Modal>
           <Card className="w-full max-w-md">
             <h2 className="mb-4 text-lg font-semibold text-primary-900">
               {editingId !== null ? 'Edit Loan' : 'New Loan'}
@@ -350,11 +351,11 @@ export function LoansPage() {
               </div>
             </form>
           </Card>
-        </div>
+        </Modal>
       )}
 
       {repayLoan && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary-900/40 backdrop-blur-sm p-4">
+        <Modal className="w-full max-w-sm">
           <Card className="w-full max-w-sm">
             <h2 className="mb-1 text-lg font-semibold text-primary-900">Record Repayment</h2>
             <p className="mb-4 text-sm text-primary-500">
@@ -386,7 +387,7 @@ export function LoansPage() {
               </div>
             </form>
           </Card>
-        </div>
+        </Modal>
       )}
     </div>
   )

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { Modal } from '@/components/ui/Modal'
 import {
   transactionService,
   Transaction,
@@ -421,7 +422,7 @@ export function TransactionsPage() {
 
       {/* Form modal */}
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary-900/40 p-4 backdrop-blur-sm">
+        <Modal>
           <Card className="glass-strong w-full max-w-md">
             <h2 className="mb-4 text-lg font-semibold text-primary-900">
               {editingId !== null ? 'Edit Transaction' : 'New Transaction'}
@@ -632,7 +633,7 @@ export function TransactionsPage() {
               </div>
             </form>
           </Card>
-        </div>
+        </Modal>
       )}
 
       {/* Receipts modal */}

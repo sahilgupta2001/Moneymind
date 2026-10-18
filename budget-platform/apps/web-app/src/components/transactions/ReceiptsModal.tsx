@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
+import { Modal } from '@/components/ui/Modal'
 import { documentService, DocumentMeta } from '@/services/api/document.service'
 
 const ACCEPT = 'image/png,image/jpeg,image/webp,application/pdf'
@@ -89,7 +90,7 @@ export function ReceiptsModal({ transactionId, transactionLabel, onClose }: Rece
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary-900/40 backdrop-blur-sm p-4">
+    <Modal>
       <Card className="w-full max-w-md">
         <div className="mb-1 flex items-start justify-between">
           <h2 className="text-lg font-semibold text-primary-900">Receipts</h2>
@@ -141,6 +142,6 @@ export function ReceiptsModal({ transactionId, transactionLabel, onClose }: Rece
         </div>
         <p className="mt-2 text-xs text-primary-400">PNG, JPEG, WebP or PDF · up to 5 MB.</p>
       </Card>
-    </div>
+    </Modal>
   )
 }

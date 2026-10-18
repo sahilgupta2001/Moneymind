@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { Modal } from '@/components/ui/Modal'
 import {
   walletService,
   Wallet,
@@ -184,7 +185,7 @@ export function WalletsPage() {
       )}
 
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary-900/40 backdrop-blur-sm p-4">
+        <Modal>
           <Card className="w-full max-w-md">
             <h2 className="mb-4 text-lg font-semibold text-primary-900">
               {editingId !== null ? 'Edit Wallet' : 'New Wallet'}
@@ -249,7 +250,7 @@ export function WalletsPage() {
               </div>
             </form>
           </Card>
-        </div>
+        </Modal>
       )}
     </div>
   )

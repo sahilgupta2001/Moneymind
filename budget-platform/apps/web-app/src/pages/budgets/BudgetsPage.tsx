@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Card } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
+import { Modal } from '@/components/ui/Modal'
 import { budgetService, Budget, BudgetPeriod, BudgetPayload } from '@/services/api/budget.service'
 import { categoryService, Category } from '@/services/api/category.service'
 
@@ -195,7 +196,7 @@ export function BudgetsPage() {
       )}
 
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-primary-900/40 backdrop-blur-sm p-4">
+        <Modal>
           <Card className="w-full max-w-md">
             <h2 className="mb-4 text-lg font-semibold text-primary-900">
               {editingId !== null ? 'Edit Budget' : 'New Budget'}
@@ -267,7 +268,7 @@ export function BudgetsPage() {
               </div>
             </form>
           </Card>
-        </div>
+        </Modal>
       )}
     </div>
   )
