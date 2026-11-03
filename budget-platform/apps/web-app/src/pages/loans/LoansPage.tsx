@@ -309,7 +309,7 @@ export function LoansPage() {
                 label="Amount"
                 type="number"
                 step="0.01"
-                min="0"
+                min="0.01"
                 value={form.amount || ''}
                 onChange={(e) => setForm({ ...form, amount: Number(e.target.value) })}
                 required
